@@ -6,16 +6,6 @@ type KeyPair struct {
 	W2 []byte // public G2
 }
 
-type Signature1 struct {
-	R []byte
-	S []byte
-}
-
-type Signature2 struct {
-	R []byte
-	S []byte
-}
-
 type Rand = func() byte
 
 type CurveEngine interface {
@@ -34,12 +24,12 @@ type CurveEngine interface {
 	GeneratePublicKey(S []byte) ([]byte, error)
 
 	Sign(M []byte, S []byte) (*Signature1, error)
-	FirstVerify(sig *Signature1, M []byte, W []byte) bool
-	Verify(sig *Signature2, M []byte, W []byte) bool
+	VerifyL1(sig *Signature1, M []byte, W1 []byte) bool
+	VerifyL2(sig *Signature2, M []byte, W1 []byte) bool
 
 	Signature1FromBytes(data []byte) *Signature1
 	Signature2FromBytes(data []byte) *Signature2
 
 	PrsResigningKey(SignerW2 []byte, ReSignerS []byte) ([]byte, error)
-	PrsResign(inSig *Signature1, RK []byte) (*Signature2, error)
+	PrsResign(inSig *Signature1, M []byte, SignerW1 []byte, RK []byte) (*Signature2, error)
 }

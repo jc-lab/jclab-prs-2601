@@ -14,7 +14,7 @@
  * limitations under the License.
  *******************************************************************************/
 
-import {bls12_381} from '@noble/curves/bls12-381';
+import {bls12_381} from '@noble/curves/bls12-381.js';
 import {G1Encode, G2Encode} from './curve';
 
 export type G1Point = typeof bls12_381.G1.ProjectivePoint.BASE

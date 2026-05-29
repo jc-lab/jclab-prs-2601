@@ -1,15 +1,17 @@
-# jclab-prs-2301
+# jclab-prs-2601
 
-jc-lab's proxy-re-signature algorithm 2301
+jc-lab's proxy-re-signature algorithm 2601
+
+This implementation is based on https://arxiv.org/abs/0802.1113.
 
 # Installation
 
 ```bash
-$ yarn add jclab-prs-2301
+$ pnpm add jclab-prs-2601
 ```
 
 ```bash
-$ npm install --save jclab-prs-2301
+$ npm install --save jclab-prs-2601
 ```
 
 # License
@@ -17,4 +19,3 @@ $ npm install --save jclab-prs-2301
 Copyright 2022 JC-Lab (joseph@jc-lab.net)
 
 [Apache-2.0 License](../LICENSE)
-

@@ -23,10 +23,15 @@ import {
 import {
   Signature1,
   Signature2,
+  generateResigningKey,
   generateResignKey,
+  sign,
   firstSign,
+  resign,
   reSign,
+  verifyL1,
   firstVerify,
+  verifyL2,
   verify
 } from './prs';
 
@@ -43,10 +48,15 @@ export {
   PrivateKey,
   Signature1,
   Signature2,
+  generateResigningKey,
   generateResignKey,
+  sign,
   firstSign,
+  resign,
   reSign,
+  verifyL1,
   firstVerify,
+  verifyL2,
   verify,
   G1Encode,
   G1Decode,

@@ -1,5 +1,5 @@
 {
-  "name": "jclab-prs-2301",
+  "name": "jclab-prs-2601",
   "version": "0.0.1",
   "description": "",
   "main": "lib/index.js",
@@ -8,7 +8,7 @@
     "build": "tsc --outDir lib",
     "lint:test": "eslint ./src/**/*.ts",
     "lint:fix": "eslint --fix ./src/**/*.ts",
-    "test": "yarn test:node && yarn test:browser",
+    "test": "jest --ci --config jest.config.js && jest --ci --config jest-browser.config.js --env=./test/browser-env.js",
     "test:node": "jest --ci --config jest.config.js",
     "test:browser": "jest --ci --config jest-browser.config.js --env=./test/browser-env.js"
   },
@@ -18,14 +18,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jc-lab/jclab-prs-2301.git"
+    "url": "git+https://github.com/jc-lab/jclab-prs-2601.git"
   },
   "author": "",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/jc-lab/jclab-prs-2301/issues"
+    "url": "https://github.com/jc-lab/jclab-prs-2601/issues"
   },
-  "homepage": "https://github.com/jc-lab/jclab-prs-2301#readme",
+  "homepage": "https://github.com/jc-lab/jclab-prs-2601#readme",
   "devDependencies": {
     "@babel/core": "^7.21.0",
     "@babel/preset-env": "^7.20.2",
@@ -46,10 +46,9 @@
     "jest-expect-message": "^1.1.3",
     "ts-jest": "^29.0.5",
     "ts-loader": "^9.4.2",
-    "tsc": "^2.0.4",
     "typescript": "^4.9.4"
   },
-  "packageManager": "yarn@3.4.1",
+  "packageManager": "pnpm@10.22.0",
   "keywords": [
     "prscurve",
     "proxy-resignature",
@@ -57,7 +56,7 @@
     "bls12-381"
   ],
   "dependencies": {
-    "@noble/curves": "^0.8.0",
-    "@noble/hashes": "^1.2.0"
+    "@noble/curves": "^0.8.3",
+    "@noble/hashes": "^1.8.0"
   }
 }

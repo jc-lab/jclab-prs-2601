@@ -1,41 +1,37 @@
 name: Build
-on: [push]
+
+on:
+  push:
+  pull_request:
+
 jobs:
   node-build:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        nodeVersion:
-          - 14
-          - 16
-          - 18
+        node-version: [18, 20]
+    defaults:
+      run:
+        working-directory: node
     steps:
-      - uses: actions/checkout@master
-      - name: Set up Node.js
-        uses: actions/setup-node@master
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
-          node-version: ${{ matrix.nodeVersion }}
-      - name: Cache node_modules
-        uses: actions/cache@v3
+          version: 10
+      - uses: actions/setup-node@v4
         with:
-          path: node_modules
-          key: ${{runner.OS}}-build-node_${{ matrix.nodeVersion }}-${{hashFiles('yarn.lock')}}
-          restore-keys: |
-            ${{runner.OS}}-build-node_${{ matrix.nodeVersion }}-*
-      - run: |
-          cd node
-          yarn install
-      - run: |
-          cd node
-          yarn test
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+          cache-dependency-path: node/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
 
   go-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-go@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
         with:
-          go-version: '1.18.0' # The Go version to download (if necessary) and use.
-      - run: go version
-      - run: go test -v github.com/jc-lab/jclab-prs-2301/engine
+          go-version: '1.18.0'
+      - run: go test ./...

@@ -1,6 +1,8 @@
 import {
   G1Decode,
-  G1Encode, G2Decode, G2Encode,
+  G1Encode,
+  G2Decode,
+  G2Encode,
   PrivateKey
 } from './index';
 

@@ -1,4 +1,5 @@
 const TestEnvironment = require('jest-environment-jsdom').TestEnvironment;
+const { TextDecoder, TextEncoder } = require('util');
 
 class CustomTestEnvironment extends TestEnvironment {
   setup() {
@@ -6,6 +7,8 @@ class CustomTestEnvironment extends TestEnvironment {
       .then(() => {
         this.global.Buffer = Buffer;
         this.global.Uint8Array = Uint8Array;
+        this.global.TextEncoder = TextEncoder;
+        this.global.TextDecoder = TextDecoder;
       });
   }
 }
